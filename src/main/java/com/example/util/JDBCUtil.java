@@ -11,14 +11,16 @@ public class JDBCUtil {
         try {
             if (con == null || con.isClosed()) {
                 Class.forName("org.mariadb.jdbc.Driver");
-                con = DriverManager.getConnection("jdbc:mariadb://walab.handong.edu:3306/W25_22300155", "W25_22300155", "Xiz5be");
-            }
-        } catch (ClassNotFoundException e) {
-            System.out.println("JDBC Driver not found: " + e);
-        } catch (SQLException e) {
-            System.out.println("Connection failed: " + e);
-        }
 
+                con = DriverManager.getConnection(
+                        "jdbc:mariadb://walab.handong.edu:3306/W25_22300155",
+                        "W25_22300155",
+                        "Xiz5be"
+                );
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return con;
     }
 
@@ -27,8 +29,8 @@ public class JDBCUtil {
             if (con != null && !con.isClosed()) {
                 con.close();
             }
-        } catch (SQLException e) {
-            System.out.println("Error closing connection: " + e);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
