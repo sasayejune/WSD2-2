@@ -14,7 +14,6 @@
     <a href="${pageContext.request.contextPath}/post/write" class="btn-add">Add</a>
 </div>
 
-<!-- Post Table -->
 <table>
     <tr>
         <th>#</th>
