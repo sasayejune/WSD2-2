@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ include file="top.jsp" %>
 
@@ -14,7 +14,6 @@
     <a href="${pageContext.request.contextPath}/post/write" class="btn-add">Add</a>
 </div>
 
-<!-- Post Table -->
 <table>
     <tr>
         <th>#</th>
@@ -27,11 +26,7 @@
     <c:forEach var="post" items="${posts}">
         <tr>
             <td>${post.id}</td>
-            <td>
-                <a href="${pageContext.request.contextPath}/post/view?id=${post.id}">
-                        ${post.title}
-                </a>
-            </td>
+            <td><a href="${pageContext.request.contextPath}/post/view?id=${post.id}">${post.title}</a></td>
             <td>${post.userid}</td>
             <td>${post.regdate}</td>
             <td>
