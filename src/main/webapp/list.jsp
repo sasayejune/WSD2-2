@@ -14,6 +14,7 @@
     <a href="${pageContext.request.contextPath}/post/write" class="btn-add">Add</a>
 </div>
 
+<!-- Post Table -->
 <table>
     <tr>
         <th>#</th>
@@ -26,13 +27,17 @@
     <c:forEach var="post" items="${posts}">
         <tr>
             <td>${post.id}</td>
-            <td><a href="${pageContext.request.contextPath}/post/view?id=${post.id}">${post.title}</a></td>
+            <td>
+                <a href="${pageContext.request.contextPath}/post/view?id=${post.id}">
+                        ${post.title}
+                </a>
+            </td>
             <td>${post.userid}</td>
             <td>${post.regdate}</td>
             <td>
                 <a href="${pageContext.request.contextPath}/post/edit?id=${post.id}" class="icon-btn">✏️</a>
-                <a href="${pageContext.request.contextPath}/post/delete?id=${post.id}" class="icon-btn"
-                   onclick="return confirm('정말 삭제하시겠습니까?');">🗑️</a>
+                <a href="${pageContext.request.contextPath}/post/delete?id=${post.id}"
+                   class="icon-btn" onclick="return confirm('정말 삭제하시겠습니까?');">🗑️</a>
             </td>
         </tr>
     </c:forEach>
