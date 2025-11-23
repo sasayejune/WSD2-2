@@ -1,62 +1,45 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ include file="top.jsp" %>
 
 <div class="heading">자유게시판</div>
 
 <!-- Search + Add toolbar -->
 <div class="toolbar">
-    <input type="text" placeholder="Search by title...">
-    <a href="write.jsp" class="btn-add">Add</a>
+    <form method="get" action="${pageContext.request.contextPath}/post/list" style="display:flex;">
+        <input type="text" name="keyword" placeholder="Search..." value="${param.keyword}">
+        <input type="submit" value="검색" class="btn-add" style="margin-right:10px;">
+    </form>
+
+    <a href="${pageContext.request.contextPath}/post/write" class="btn-add">Add</a>
 </div>
 
-<!-- Post Table -->
 <table>
     <tr>
         <th>#</th>
-        <th>title</th>
-        <th>writer</th>
-        <th>hit</th>
-        <th>created_date</th>
+        <th>제목</th>
+        <th>작성자</th>
+        <th>등록일</th>
         <th>Menu</th>
     </tr>
 
-    <!-- MOCK DATA -->
-    <tr>
-        <td>1</td>
-        <td><a href="view.jsp?id=1">Lorem ipsum is simply dummy text...</a></td>
-        <td>Sally</td>
-        <td>30</td>
-        <td>2024-10-31</td>
-        <td>
-            <a href="edit.jsp?id=1" class="icon-btn">✏️</a>
-            <a href="delete_ok.jsp?id=1" class="icon-btn">🗑️</a>
-        </td>
-    </tr>
-
-    <tr>
-        <td>2</td>
-        <td><a href="view.jsp?id=2">Lorem ipsum is simply dummy text...</a></td>
-        <td>Sally</td>
-        <td>30</td>
-        <td>2024-10-31</td>
-        <td>
-            <a href="edit.jsp?id=2" class="icon-btn">✏️</a>
-            <a href="delete_ok.jsp?id=2" class="icon-btn">🗑️</a>
-        </td>
-    </tr>
-
-    <tr>
-        <td>3</td>
-        <td><a href="view.jsp?id=3">Lorem ipsum is simply dummy text...</a></td>
-        <td>Sally</td>
-        <td>30</td>
-        <td>2024-10-31</td>
-        <td>
-            <a href="edit.jsp?id=3" class="icon-btn">✏️</a>
-            <a href="delete_ok.jsp?id=3" class="icon-btn">🗑️</a>
-        </td>
-    </tr>
-
+    <c:forEach var="post" items="${posts}">
+        <tr>
+            <td>${post.id}</td>
+            <td>
+                <a href="${pageContext.request.contextPath}/post/view?id=${post.id}">
+                        ${post.title}
+                </a>
+            </td>
+            <td>${post.userid}</td>
+            <td>${post.regdate}</td>
+            <td>
+                <a href="${pageContext.request.contextPath}/post/edit?id=${post.id}" class="icon-btn">✏️</a>
+                <a href="${pageContext.request.contextPath}/post/delete?id=${post.id}"
+                   class="icon-btn" onclick="return confirm('정말 삭제하시겠습니까?');">🗑️</a>
+            </td>
+        </tr>
+    </c:forEach>
 </table>
 
 <%@ include file="bottom.jsp" %>
